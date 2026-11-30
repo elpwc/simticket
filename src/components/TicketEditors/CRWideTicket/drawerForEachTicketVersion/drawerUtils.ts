@@ -506,8 +506,6 @@ export const drawCRPrice1996_1997 = (d: CRDrawerTools, x: number, y: number, is1
 	ctx.fillText(`${drawParameters.price}`, offsetScaleX(x + (300 - 145)), offsetScaleY(y + 2), resizedScaleX(300));
 };
 
-
-
 /** 购票方式。基准为第一项文字 (667, lineHeights[1 + lineOffset]) */
 export const drawCRPurchaseMethod = (d: CRDrawerTools, x: number, y: number) => {
 	const { ctx, resizedFont, offsetScaleX, offsetScaleY, resizedScaleX, resizedScaleY, drawParameters } = d;
@@ -578,7 +576,11 @@ export const drawCRSeatClassOld = (d: CRDrawerTools, x: number, y: number, is199
 		ctx.font = resizedFont(5.5, 'SongTi');
 		ctx.fillText(`${english}`, offsetScaleX(x + (1200 - 1223)), offsetScaleY(y), resizedScaleX(398));
 	} else {
-		ctx.font = resizedFont(5, 'SongTi');
+		if (is1996) {
+			ctx.font = resizedFont(5, 'SongTi');
+		} else {
+			ctx.font = resizedFont(5, 'SongTi', true);
+		}
 		ctx.fillText(`${seatText}`, offsetScaleX(x), offsetScaleY(y), resizedScaleX(500));
 	}
 };
