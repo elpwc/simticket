@@ -108,6 +108,7 @@ export enum CRWideTicketVersion {
 	V1997 = '1997',
 	V2000 = '2000',
 	V2006 = '2006',
+	V2007 = '2007',
 	V2009 = '2009',
 	V2011 = '2011',
 	V2015 = '2015',
@@ -116,8 +117,8 @@ export enum CRWideTicketVersion {
 }
 
 export enum CROldPriceType {
-	FullPrice = 'fullprice',
-	HalfPrice = 'halfprice',
+	FullPrice = '全价',
+	HalfPrice = '半价',
 	/* 补费 */
-	SupplementPrice = 'supplementprice',
+	SupplementPrice = '补价',
 }

@@ -21,6 +21,7 @@ import { useSearchParams } from 'next/navigation';
 import { CRWideTicketVersionSelector } from './CRWideTicketVersionSelector';
 import { DefaultEditor } from './editorForEachTicketVersion/DefaultEditor';
 import { Ver1996Editor } from './editorForEachTicketVersion/Ver1996Editor';
+import { Ver1997Editor } from './editorForEachTicketVersion/Ver1997Editor';
 
 export default function CRWideTicket() {
 	const { t } = useLocale();
@@ -234,6 +235,19 @@ export default function CRWideTicket() {
 								/>
 							case CRWideTicketVersion.V1996:
 								return <Ver1996Editor
+									drawParameters={drawParameters}
+									setDrawParameters={setDrawParameters}
+									offsetContent={offsetContent}
+									setOffsetContent={setOffsetContent}
+									TMIS={TMIS}
+									setTMIS={setTMIS}
+									machineNo={machineNo}
+									setMachineNo={setMachineNo}
+									purchaseDate={purchaseDate}
+									setPurchaseDate={setPurchaseDate}
+								/>
+							case CRWideTicketVersion.V1997:
+								return <Ver1997Editor
 									drawParameters={drawParameters}
 									setDrawParameters={setDrawParameters}
 									offsetContent={offsetContent}

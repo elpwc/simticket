@@ -23,7 +23,7 @@ import {
 	drawCROldTongpiaoVia,
 	drawCRPassenger,
 	drawCRPrice,
-	drawCRPrice1996,
+	drawCRPrice1996_1997,
 	drawCRPurchaseCert,
 	drawCRPurchaseMethod,
 	drawCRQRCode,
@@ -33,7 +33,7 @@ import {
 	drawCRRightUpTurnstile,
 	drawCRRouteIdentifier,
 	drawCRSeatClass,
-	drawCRSeatClass1996,
+	drawCRSeatClassOld,
 	drawCRSerialCode,
 	drawCRSoldPlaceDown,
 	drawCRStationName,
@@ -135,13 +135,13 @@ export const draw1996CRWideTicketFace = (d: CRDrawerContext) => {
 		drawCRCarriageSeat(d, 0, lineHeights[0] + lineOffsetPx, ymdk_zh_y, ymdk_en_y, ymdk_y, false);
 
 		// 价格
-		drawCRPrice1996(d, 145, lineHeights[1] + lineOffsetPx);
+		drawCRPrice1996_1997(d, 145, lineHeights[1] + lineOffsetPx);
 
 		// 购票方式
 		drawCRPurchaseMethod(d, 667, lineHeights[1] + lineOffsetPx);
 
 		// 座位类型
-		drawCRSeatClass1996(d, 1100, lineHeights[1] + lineOffsetPx, true);
+		drawCRSeatClassOld(d, 1100, lineHeights[1] + lineOffsetPx, true);
 
 		// 信息1 2
 		if (drawParameters.tongpiaoStyle === TongPiaoStyle.New) {

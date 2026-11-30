@@ -1,7 +1,15 @@
 import { drawBarcode, drawMixedDigitFontText, drawQRCode, drawText, DrawTextMethod, TextAlign } from '@/utils/utils';
 import { CROldPriceType, CRTicketBackGround, CRWideTicketDrawParameters } from '../type';
-import { MAG_TICKET_CANVAS_SIZE, MAG_TICKET_SIZE, PAPER_TICKET_CANVAS_SIZE, PAPER_TICKET_SIZE, sleepingCarSeatType } from '../value';
-import { getTrainTypeFromRouteIdentifier } from '../value';
+import {
+	CR_TRAIN_TYPES,
+	CR_TRAIN_TYPES_2026,
+	getTrainTypeFromRouteIdentifier,
+	MAG_TICKET_CANVAS_SIZE,
+	MAG_TICKET_SIZE,
+	PAPER_TICKET_CANVAS_SIZE,
+	PAPER_TICKET_SIZE,
+	sleepingCarSeatType,
+} from '../value';
 
 export enum BackgroundImageType {
 	Soft,
@@ -278,6 +286,12 @@ export const drawCRCi = (d: CRDrawerTools, x: number, y: number) => {
 	ctx.fillText(`次`, offsetScaleX(x), offsetScaleY(y));
 };
 
+/** 将车次字头字母替换为 CR_TRAIN_TYPES / CR_TRAIN_TYPES_2026 中对应的 short */
+const toTrainTypeShort = (letter: string) => {
+	const found = CR_TRAIN_TYPES.find((type) => type.value === letter) ?? CR_TRAIN_TYPES_2026.find((type) => type.value === letter);
+	return found?.short ?? letter;
+};
+
 /** 车次（带字母 / 不带字母）。基准为 routeIdentifierX/Y */
 export const drawCRRouteIdentifier = (d: CRDrawerTools, x: number, y: number, is1996: boolean = false) => {
 	const { ctx, resizedFont, offsetScaleX, offsetScaleY, resizedScaleX, drawParameters } = d;
@@ -297,7 +311,7 @@ export const drawCRRouteIdentifier = (d: CRDrawerTools, x: number, y: number, is
 		} else {
 			ctx.font = `${resizedFont(7.1, 'TrainCodeFont')}`;
 		}
-		ctx.fillText(routeIdentifierFirstChar, offsetScaleX(x + alignCenterOffset), offsetScaleY(y), resizedScaleX(64));
+		ctx.fillText(is1996 ? toTrainTypeShort(routeIdentifierFirstChar) : routeIdentifierFirstChar, offsetScaleX(x + alignCenterOffset), offsetScaleY(y), resizedScaleX(64));
 		if (is1996) {
 			ctx.font = `${resizedFont(8, 'HeiTi', true)}`;
 		} else {
@@ -472,17 +486,27 @@ export const drawCRPrice = (d: CRDrawerTools, x: number, y: number) => {
 	}
 };
 
-export const drawCRPrice1996 = (d: CRDrawerTools, x: number, y: number) => {
+export const drawCRPrice1996_1997 = (d: CRDrawerTools, x: number, y: number, is1997: boolean = false) => {
+	let texts = ['全价', '半价', '补价'];
+	if (is1997) {
+		texts = ['全 价', '半 价', '补 价'];
+	}
 	const { ctx, resizedFont, offsetScaleX, offsetScaleY, resizedScaleX, drawParameters } = d;
 	ctx.font = resizedFont(5.5, 'SongTi');
-	ctx.fillText(`元`, offsetScaleX(x + (300 - 145) + (`全价${drawParameters.price}`.length > 9 ? 9 : `全价${drawParameters.price}`.length) * 30), offsetScaleY(y));
+	ctx.fillText(`元`, offsetScaleX(x + (300 - 145) + (`${texts[0]}${drawParameters.price}`.length > 9 ? 9 : `${texts[0]}${drawParameters.price}`.length) * 30), offsetScaleY(y));
 
 	ctx.font = resizedFont(5.5, 'SongTi');
-	const priceText = drawParameters.priceType === CROldPriceType.FullPrice ? '全价' : drawParameters.priceType === CROldPriceType.HalfPrice ? '半价' : '补价';
+	const priceText = drawParameters.priceType === CROldPriceType.FullPrice ? texts[0] : drawParameters.priceType === CROldPriceType.HalfPrice ? texts[1] : texts[2];
 	drawText(ctx, priceText, offsetScaleX(x), offsetScaleY(y), resizedScaleX(200), TextAlign.Left, DrawTextMethod.fillText, 0, 1, 1, 1);
-	ctx.font = resizedFont(6.5, 'HeiTi', true);
+	if (is1997) {
+		ctx.font = resizedFont(7, 'TrainCodeFont');
+	} else {
+		ctx.font = resizedFont(6.5, 'HeiTi', true);
+	}
 	ctx.fillText(`${drawParameters.price}`, offsetScaleX(x + (300 - 145)), offsetScaleY(y + 2), resizedScaleX(300));
 };
+
+
 
 /** 购票方式。基准为第一项文字 (667, lineHeights[1 + lineOffset]) */
 export const drawCRPurchaseMethod = (d: CRDrawerTools, x: number, y: number) => {
@@ -532,7 +556,7 @@ export const drawCRSeatClass = (d: CRDrawerTools, x: number, y: number) => {
 };
 
 /** 席别。基准为单语席别 (1223, lineHeights[1 + lineOffset]) */
-export const drawCRSeatClass1996 = (d: CRDrawerTools, x: number, y: number, is1996: boolean = false) => {
+export const drawCRSeatClassOld = (d: CRDrawerTools, x: number, y: number, is1996: boolean = false) => {
 	const { ctx, resizedFont, offsetScaleX, offsetScaleY, resizedScaleX, drawParameters } = d;
 	let seatText = '';
 	const trainType = getTrainTypeFromRouteIdentifier(drawParameters.routeIdentifier, false);
@@ -585,6 +609,20 @@ export const drawCRInfo12 = (d: CRDrawerTools, x: number, y: number) => {
 	const { ctx, resizedFont, offsetScaleX, offsetScaleY, drawParameters } = d;
 	ctx.font = resizedFont(5.5, 'SongTi');
 	drawText(ctx, `${drawParameters.info1}${drawParameters.info1.length > 0 ? '  ' : ''}${drawParameters.info2}`, offsetScaleX(x), offsetScaleY(y));
+};
+
+/** 仅限2和1分离时使用 */
+export const drawCRInfo1 = (d: CRDrawerTools, x: number, y: number) => {
+	const { ctx, resizedFont, offsetScaleX, offsetScaleY, drawParameters } = d;
+	ctx.font = resizedFont(5.5, 'SongTi');
+	drawText(ctx, `${drawParameters.info1}`, offsetScaleX(x), offsetScaleY(y));
+};
+
+/** 仅限2和1分离时使用 */
+export const drawCRInfo2 = (d: CRDrawerTools, x: number, y: number) => {
+	const { ctx, resizedFont, offsetScaleX, offsetScaleY, drawParameters } = d;
+	ctx.font = resizedFont(5.5, 'SongTi');
+	drawText(ctx, `${drawParameters.info2}`, offsetScaleX(x), offsetScaleY(y));
 };
 
 /** 信息3。基准 (lineLeft, lineHeights[3 + lineOffset]) */

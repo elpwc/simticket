@@ -39,6 +39,12 @@ const bgInfos = [
 		value: CRWideTicketVersion.V2006,
 	},
 	{
+		id: '2007',
+		title: '2007版',
+		img: cr_mag_red_preview.src,
+		value: CRWideTicketVersion.V2007,
+	},
+	{
 		id: '2009',
 		title: '2009版',
 		img: cr_mag_blue_preview.src,

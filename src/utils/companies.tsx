@@ -9,7 +9,7 @@ import { StaticImageData } from 'next/image';
 import { JSX } from 'react';
 
 /** Maps to a registered ticket editor component in ticketEditorRegistry */
-export type TicketEditorKey = 'CRWideTicket' | 'JRWideTicket';
+export type TicketEditorKey = 'CRWideTicket' | 'JRWideTicket' | 'CRCardTicket';
 
 export interface TicketType {
 	/** Stable identifier (stored in DB / URL). Independent of array order. */
@@ -40,11 +40,9 @@ export const companyList: Company[] = [
 		name: '中国国家铁路集团',
 		defaultSelectedTicketId: 4,
 		tickets: [
-			{ id: 0, name: '卡片式客票', disabled: true },
+			{ id: 0, name: '卡片式客票', editorKey: 'CRCardTicket',disabled: true },
 			{ id: 1, name: 'II型客票(1984)', disabled: true },
-			{ id: 2, name: '计算机客票(1996)', disabled: true },
-			{ id: 3, name: '计算机客票(2000)', disabled: true },
-			{ id: 4, name: '计算机客票(2010)', editorKey: 'CRWideTicket' },
+			{ id: 4, name: '计算机客票', editorKey: 'CRWideTicket' },
 		],
 	},
 	{
@@ -56,7 +54,7 @@ export const companyList: Company[] = [
 		tickets: [
 			{ id: 0, name: '硬券(D型券)', disabled: true },
 			{ id: 1, name: 'JR東日本マルス券', editorKey: 'JRWideTicket' },
-			{ id: 2, name: '近距離きっぷ', disabled: true },
+			{ id: 2, name: '磁気近距離券', disabled: true },
 		],
 	},
 	{
