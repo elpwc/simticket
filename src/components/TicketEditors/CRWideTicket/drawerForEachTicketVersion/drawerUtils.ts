@@ -579,7 +579,7 @@ export const drawCRSeatClassOld = (d: CRDrawerTools, x: number, y: number, is199
 		if (is1996) {
 			ctx.font = resizedFont(5, 'SongTi');
 		} else {
-			ctx.font = resizedFont(5, 'SongTi', true);
+			ctx.font = resizedFont(5, 'Heiti');
 		}
 		ctx.fillText(`${seatText}`, offsetScaleX(x), offsetScaleY(y), resizedScaleX(500));
 	}
@@ -684,10 +684,10 @@ export const drawCRBarcode = (d: CRDrawerTools, x: number, y: number, width: num
 };
 
 /** 通号。基准 (lineLeft - 7, 1080) */
-export const drawCRSerialCode = (d: CRDrawerTools, x: number, y: number) => {
+export const drawCRSerialCode = (d: CRDrawerTools, x: number, y: number, maxWidth: number = 770) => {
 	const { ctx, resizedFont, offsetScaleX, offsetScaleY, resizedScaleX, drawParameters } = d;
 	ctx.font = resizedFont(5.5, 'SongTi');
-	drawText(ctx, drawParameters.serialCode, offsetScaleX(x), offsetScaleY(y), resizedScaleX(770), TextAlign.Left, DrawTextMethod.fillText, 0, 1, 0.8, 1, false);
+	drawText(ctx, drawParameters.serialCode, offsetScaleX(x), offsetScaleY(y), resizedScaleX(maxWidth), TextAlign.Left, DrawTextMethod.fillText, 0, 1, 0.8, 1, false);
 };
 
 /** 下方购票处。基准 (930, 1080) */

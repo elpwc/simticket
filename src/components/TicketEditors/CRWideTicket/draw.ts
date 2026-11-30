@@ -11,6 +11,7 @@ import { BackgroundImageType, createCRScaleFns, CRDrawerContext } from './drawer
 import { drawDefaultCRWideTicketFace, drawDefaultCRWideTicketFlip } from './drawerForEachTicketVersion/defaultDrawer';
 import { draw1996CRWideTicketFace } from './drawerForEachTicketVersion/Ver1996Drawer';
 import { draw1997CRWideTicketFace } from './drawerForEachTicketVersion/Ver1997Drawer';
+import { draw2000CRWideTicketFace } from './drawerForEachTicketVersion/Ver2000Drawer';
 
 export const HuawenXinwei = localFonts({
 	src: '../../../assets/fonts/STXINWEI.woff2',
@@ -148,6 +149,9 @@ export const drawCRWideTicket = (
 				break;
 			case CRWideTicketVersion.V1997:
 				draw1997CRWideTicketFace(drawerContext);
+				break;
+			case CRWideTicketVersion.V2000:
+				draw2000CRWideTicketFace(drawerContext);
 				break;
 			case CRWideTicketVersion.Default:
 			default:
