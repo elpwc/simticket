@@ -27,7 +27,7 @@ export const Ver2015Editor = ({ drawParameters, setDrawParameters, offsetContent
 				<TrainInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} />
 			</EditorFormShell.Section>
 			<EditorFormShell.Section id="purchase" label={t('editor.cr.jisuanjikepiao2010.shell.purchase')} description={t('editor.cr.jisuanjikepiao2010.shell.purchaseDesc')}>
-				<PurchaseInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} />
+				<PurchaseInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} showRightUpContent />
 			</EditorFormShell.Section>
 			<EditorFormShell.Section id="serial" label={t('editor.cr.jisuanjikepiao2010.shell.serial')} description={t('editor.cr.jisuanjikepiao2010.shell.serialDesc')}>
 				<SerialInfoFields
