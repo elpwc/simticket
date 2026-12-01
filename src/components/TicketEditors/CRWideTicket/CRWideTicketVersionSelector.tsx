@@ -3,6 +3,7 @@ import preview1997 from '../../../assets/tickets_preview/cr/1997.png';
 import preview2000 from '../../../assets/tickets_preview/cr/2000.png';
 import preview2006 from '../../../assets/tickets_preview/cr/2006.png';
 import preview2007 from '../../../assets/tickets_preview/cr/2007.png';
+import preview2007HX from '../../../assets/tickets_preview/cr/2007HX.png';
 import preview2009 from '../../../assets/tickets_preview/cr/2009.png';
 import preview2011 from '../../../assets/tickets_preview/cr/2011.png';
 import preview2015 from '../../../assets/tickets_preview/cr/2015.png';
@@ -50,7 +51,7 @@ const bgInfos = [
 	{
 		id: '2007HX',
 		title: '和谐号',
-		img: preview2007.src,
+		img: preview2007HX.src,
 		value: CRWideTicketVersion.V2007HX,
 	},
 	{
