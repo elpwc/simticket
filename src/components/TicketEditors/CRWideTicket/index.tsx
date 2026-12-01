@@ -27,6 +27,7 @@ import { Ver2006Editor } from './editorForEachTicketVersion/Ver2006Editor';
 import { Ver2007Editor } from './editorForEachTicketVersion/Ver2007Editor';
 import { Ver2009Editor } from './editorForEachTicketVersion/Ver2009Editor';
 import { Ver2011Editor } from './editorForEachTicketVersion/Ver2011Editor';
+import { Ver2015Editor } from './editorForEachTicketVersion/Ver2015Editor';
 
 export default function CRWideTicket() {
 	const { t } = useLocale();
@@ -318,6 +319,19 @@ export default function CRWideTicket() {
 								/>
 							case CRWideTicketVersion.V2011:
 								return <Ver2011Editor
+									drawParameters={drawParameters}
+									setDrawParameters={setDrawParameters}
+									offsetContent={offsetContent}
+									setOffsetContent={setOffsetContent}
+									TMIS={TMIS}
+									setTMIS={setTMIS}
+									machineNo={machineNo}
+									setMachineNo={setMachineNo}
+									purchaseDate={purchaseDate}
+									setPurchaseDate={setPurchaseDate}
+								/>
+							case CRWideTicketVersion.V2015:
+								return <Ver2015Editor
 									drawParameters={drawParameters}
 									setDrawParameters={setDrawParameters}
 									offsetContent={offsetContent}
