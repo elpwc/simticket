@@ -93,8 +93,16 @@ export interface PurchaseMethod {
 
 export enum CRTicketType {
 	Normal = 'normal',
+	/* 通票 */
 	Tongpiao = 'tongpiao',
+	/* 中转签证 */
 	Transition = 'transition',
+	/* 补票 */
+	ReplacementTicket = 'replacementTicket',
+	/* 报销凭证 */
+	Reimbursement = 'reimbursement',
+	/* 纪念票 */
+	MemorialTicket = 'memorialTicket',
 }
 
 export enum TongPiaoStyle {

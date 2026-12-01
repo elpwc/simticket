@@ -161,12 +161,11 @@ export const draw2009CRWideTicketFace = (d: CRDrawerContext) => {
 		if (drawParameters.tongpiaoStyle === TongPiaoStyle.New) {
 			drawCRNewTongpiaoInfo(d, lineLeft, lineHeights[2] + lineOffsetPx);
 		} else {
-			drawCRInfo1(d, lineLeft, lineHeights[2] + lineOffsetPx);
+			drawCRInfo12(d, lineLeft, lineHeights[2] + lineOffsetPx);
 		}
-		drawCRInfo2(d, lineLeft, lineHeights[3] + lineOffsetPx);
 
 		// 信息3
-		drawCRInfo3(d, 1200, lineHeights[3] + lineOffsetPx);
+		drawCRInfo3(d, 1200, lineHeights[2] + lineOffsetPx);
 
 		//QR
 		if (drawParameters.doShowQRCode) {

@@ -689,12 +689,16 @@ export const draw1996ShenfenzhengInfo = (d: CRDrawerTools, x: number, y: number)
 };
 
 /** 身份证+姓名。基准为身份证号 (133, lineHeights[4 + lineOffset]) */
-export const drawCRPassenger = (d: CRDrawerTools, x: number, y: number) => {
+export const drawCRPassenger = (d: CRDrawerTools, x: number, y: number, is2011: boolean = false) => {
 	const { ctx, resizedFont, offsetScaleX, offsetScaleY, drawParameters } = d;
 	ctx.font = resizedFont(6.5, 'HeiTi');
 	ctx.fillText(drawParameters.idNumber, offsetScaleX(x), offsetScaleY(y));
 	ctx.font = resizedFont(6, 'SongTi');
-	ctx.fillText(drawParameters.passenger, offsetScaleX(x + (839 - 133)), offsetScaleY(y));
+	if (is2011) {
+		ctx.fillText(drawParameters.passenger, offsetScaleX(x), offsetScaleY(y - 115));
+	} else {
+		ctx.fillText(drawParameters.passenger, offsetScaleX(x + (839 - 133)), offsetScaleY(y));
+	}
 };
 
 /** 说明。有边框基准 (208, 850)；无边框基准 (133, 890) */
