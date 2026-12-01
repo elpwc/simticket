@@ -25,7 +25,7 @@ import {
 	drawCROldTongpiaoVia,
 	drawCRPassenger,
 	drawCRPrice,
-	drawCRPrice1996_1997,
+	drawCRPrice1996_2000,
 	drawCRPurchaseCert,
 	drawCRPurchaseMethod,
 	drawCRQRCode,
@@ -122,7 +122,7 @@ export const draw1997CRWideTicketFace = (d: CRDrawerContext) => {
 			// 旧通票 经由
 			drawCROldTongpiaoVia(d, 167, lineHeights[0] - lineHeight / 2);
 			// 旧通票 中转车种
-			drawCROldTongpiaoTransfer(d, 1074, lineHeights[0] - lineHeight / 2);
+			drawCROldTongpiaoTransfer(d, 730, lineHeights[0] - lineHeight / 2);
 
 			lineOffsetPx = lineHeight / 3;
 		}
@@ -137,7 +137,7 @@ export const draw1997CRWideTicketFace = (d: CRDrawerContext) => {
 		drawCRCarriageSeat(d, 0, lineHeights[0] + lineOffsetPx, ymdk_zh_y, ymdk_en_y, ymdk_y, false);
 
 		// 价格
-		drawCRPrice1996_1997(d, 145, lineHeights[1] + lineOffsetPx, true);
+		drawCRPrice1996_2000(d, 145, lineHeights[1] + lineOffsetPx, true);
 
 		// 购票方式
 		drawCRPurchaseMethod(d, 667, lineHeights[1] + lineOffsetPx);

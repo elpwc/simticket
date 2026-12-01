@@ -351,6 +351,17 @@ export const drawCROldTongpiaoTransfer = (d: CRDrawerTools, x: number, y: number
 	drawText(ctx, '(' + drawParameters.tongpiaoTrainClass + '至' + drawParameters.tongpiaoStation + ')', offsetScaleX(x), offsetScaleY(y), resizedScaleX(500), TextAlign.Center);
 };
 
+/** 旧通票 到达站。基准 (1074, lineHeights[0]) */
+export const drawCROldTongpiaoTransferStation = (d: CRDrawerTools, offsetX: number, y: number, is1996: boolean = false) => {
+	const { ctx, resizedFont, offsetScaleX, offsetScaleY, resizedScaleX, drawParameters } = d;
+	if (is1996) {
+		ctx.font = resizedFont(5, 'SongTi');
+	} else {
+		ctx.font = resizedFont(5, 'Heiti');
+	}
+	drawText(ctx, '至' + drawParameters.station2, offsetScaleX(935 + offsetX), offsetScaleY(y), resizedScaleX(500), TextAlign.Center);
+};
+
 /** 日期时间。基准为年份数字 (148, lineHeights[0 + lineOffset]) */
 export const drawCRDateTime = (d: CRDrawerTools, x: number, y: number, ymdk_zh_y: number, ymdk_en_y: number, ymdk_y: number, isHanziSmallerFont: boolean = true) => {
 	const { ctx, resizedFont, offsetScaleX, offsetScaleY, drawParameters } = d;
@@ -468,16 +479,47 @@ export const drawCRCarriageSeat = (d: CRDrawerTools, x: number, y: number, ymdk_
 };
 
 /** 价格。非港基准 ￥ (145, lineHeights[1 + lineOffset])；港样式基准 HK$ 原 (148, …) 相对 +3 */
-export const drawCRPrice = (d: CRDrawerTools, x: number, y: number) => {
-	const { ctx, resizedFont, offsetScaleX, offsetScaleY, resizedScaleX, drawParameters } = d;
+export const drawCRPrice = (d: CRDrawerTools, x: number, y: number, isOldYuanMark: boolean = false) => {
+	const { ctx, resizedFont, offsetScaleX, offsetScaleY, resizedScaleX, resizedScaleY, drawParameters } = d;
 	if (!drawParameters.isHKWestKowloonStyle) {
-		ctx.font = resizedFont(4, 'SongTi', true);
-		ctx.fillText(`元`, offsetScaleX(x + (220 - 145) + (`￥${drawParameters.price}`.length > 9 ? 9 : `￥${drawParameters.price}`.length) * 30), offsetScaleY(y));
+		if (!isOldYuanMark) {
+			ctx.font = resizedFont(5.5, 'SongTi');
+			drawText(ctx, `￥`, offsetScaleX(x), offsetScaleY(y), resizedScaleX(100), TextAlign.Left, DrawTextMethod.fillText, 0, 1, 1, 1);
 
-		ctx.font = resizedFont(5.5, 'SongTi');
-		drawText(ctx, `￥`, offsetScaleX(x), offsetScaleY(y), resizedScaleX(100), TextAlign.Left, DrawTextMethod.fillText, 0, 1, 1, 1);
-		ctx.font = resizedFont(6.5, 'HeiTi');
-		ctx.fillText(`${drawParameters.price}`, offsetScaleX(x + (203 - 145)), offsetScaleY(y + 2), resizedScaleX(300));
+			ctx.font = resizedFont(6.5, 'HeiTi');
+			ctx.fillText(`${drawParameters.price}`, offsetScaleX(x + (203 - 145)), offsetScaleY(y + 2), resizedScaleX(300));
+
+			ctx.font = resizedFont(4, 'SongTi', true);
+			ctx.fillText(`元`, offsetScaleX(x + (220 - 145) + (`￥${drawParameters.price}`.length > 9 ? 9 : `￥${drawParameters.price}`.length) * 30), offsetScaleY(y));
+		} else {
+			ctx.lineWidth = resizedScaleY(7);
+			ctx.beginPath();
+			ctx.moveTo(offsetScaleX(x + 20), offsetScaleY(y - 70));
+			ctx.lineTo(offsetScaleX(x + 40), offsetScaleY(y - 50));
+			ctx.lineTo(offsetScaleX(x + 40), offsetScaleY(y + 10));
+			ctx.stroke();
+			ctx.closePath();
+			ctx.beginPath();
+			ctx.moveTo(offsetScaleX(x + 60), offsetScaleY(y - 70));
+			ctx.lineTo(offsetScaleX(x + 40), offsetScaleY(y - 50));
+			ctx.stroke();
+			ctx.closePath();
+			ctx.beginPath();
+			ctx.moveTo(offsetScaleX(x + 15), offsetScaleY(y - 43));
+			ctx.lineTo(offsetScaleX(x + 65), offsetScaleY(y - 43));
+			ctx.stroke();
+			ctx.closePath();
+			ctx.beginPath();
+			ctx.moveTo(offsetScaleX(x + 15), offsetScaleY(y - 25));
+			ctx.lineTo(offsetScaleX(x + 65), offsetScaleY(y - 25));
+			ctx.stroke();
+			ctx.closePath();
+
+			ctx.font = resizedFont(7.5, 'TrainCodeFont');
+			ctx.fillText(`${drawParameters.price}`, offsetScaleX(x + (203 - 120)), offsetScaleY(y + 2), resizedScaleX(300));
+			ctx.font = resizedFont(5.5, 'SongTi', true);
+			ctx.fillText(`元`, offsetScaleX(x + (220 - 145) + (`   ${drawParameters.price}`.length > 10 ? 10 : `   ${drawParameters.price}`.length) * 30), offsetScaleY(y));
+		}
 	} else {
 		ctx.font = resizedFont(5.5, 'SongTi', true);
 		ctx.fillText(`HK$`, offsetScaleX(x + (148 - 145)), offsetScaleY(y + 2), resizedScaleX(100));
@@ -486,9 +528,9 @@ export const drawCRPrice = (d: CRDrawerTools, x: number, y: number) => {
 	}
 };
 
-export const drawCRPrice1996_1997 = (d: CRDrawerTools, x: number, y: number, is1997: boolean = false) => {
+export const drawCRPrice1996_2000 = (d: CRDrawerTools, x: number, y: number, is19972000: boolean = false) => {
 	let texts = ['全价', '半价', '补价'];
-	if (is1997) {
+	if (is19972000) {
 		texts = ['全 价', '半 价', '补 价'];
 	}
 	const { ctx, resizedFont, offsetScaleX, offsetScaleY, resizedScaleX, drawParameters } = d;
@@ -498,7 +540,7 @@ export const drawCRPrice1996_1997 = (d: CRDrawerTools, x: number, y: number, is1
 	ctx.font = resizedFont(5.5, 'SongTi');
 	const priceText = drawParameters.priceType === CROldPriceType.FullPrice ? texts[0] : drawParameters.priceType === CROldPriceType.HalfPrice ? texts[1] : texts[2];
 	drawText(ctx, priceText, offsetScaleX(x), offsetScaleY(y), resizedScaleX(200), TextAlign.Left, DrawTextMethod.fillText, 0, 1, 1, 1);
-	if (is1997) {
+	if (is19972000) {
 		ctx.font = resizedFont(7, 'TrainCodeFont');
 	} else {
 		ctx.font = resizedFont(6.5, 'HeiTi', true);
