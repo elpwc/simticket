@@ -7,9 +7,11 @@ import PrettyInputRadioGroup from '../../../../InfrastructureCompo/PrettyInputRa
 import { RightUpContentType } from '../../type';
 import { EditorProps } from './EditorProps';
 
-type RightUpContentFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'>;
+type RightUpContentFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'> & {
+	showSoldPlaceDown?: boolean;
+};
 
-export const RightUpContentFields = ({ drawParameters, setDrawParameters }: RightUpContentFieldsProps) => {
+export const RightUpContentFields = ({ drawParameters, setDrawParameters, showSoldPlaceDown = true }: RightUpContentFieldsProps) => {
 	const { t } = useLocale();
 
 	return (
@@ -53,18 +55,20 @@ export const RightUpContentFields = ({ drawParameters, setDrawParameters }: Righ
 						placeholder={t('SaveImageModal.customizeSizeTab.buttonTitle')}
 					/>
 
-					<label>
-						<Toggle
-							value={drawParameters.showSoldPlaceDown}
-							onChange={(value) => {
-								setDrawParameters((prev) => ({
-									...prev,
-									showSoldPlaceDown: value,
-								}));
-							}}
-						/>
-						<span>{t('editor.cr.jisuanjikepiao2010.purchaseInfo.showSoldPlaceDown')}</span>
-					</label>
+					{showSoldPlaceDown && (
+						<label>
+							<Toggle
+								value={drawParameters.showSoldPlaceDown}
+								onChange={(value) => {
+									setDrawParameters((prev) => ({
+										...prev,
+										showSoldPlaceDown: value,
+									}));
+								}}
+							/>
+							<span>{t('editor.cr.jisuanjikepiao2010.purchaseInfo.showSoldPlaceDown')}</span>
+						</label>
+					)}
 				</div>
 			</TicketFormLabel>
 		</>

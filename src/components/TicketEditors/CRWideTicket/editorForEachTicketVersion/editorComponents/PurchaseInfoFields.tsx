@@ -14,9 +14,10 @@ import { InfoFields } from './InfoFields';
 type PurchaseInfoFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'> & {
 	showPriceType?: boolean;
 	showRightUpContent?: boolean;
+	showSoldPlaceDown?: boolean;
 };
 
-export const PurchaseInfoFields = ({ drawParameters, setDrawParameters, showPriceType, showRightUpContent }: PurchaseInfoFieldsProps) => {
+export const PurchaseInfoFields = ({ drawParameters, setDrawParameters, showPriceType, showRightUpContent, showSoldPlaceDown }: PurchaseInfoFieldsProps) => {
 	const { t } = useLocale();
 
 	return (
@@ -34,7 +35,7 @@ export const PurchaseInfoFields = ({ drawParameters, setDrawParameters, showPric
 					}
 				/>
 			</TicketFormLabel>
-			{showRightUpContent && <RightUpContentFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} />}
+			{showRightUpContent && <RightUpContentFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} showSoldPlaceDown={showSoldPlaceDown} />}
 			<PurchaseCertRadiosOnly drawParameters={drawParameters} setDrawParameters={setDrawParameters} />
 
 			<PassengerFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} />

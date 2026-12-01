@@ -229,11 +229,8 @@ export const draw2015CRWideTicketFace = (d: CRDrawerContext) => {
 
 		// code 下方购票处(固定y坐标，不使用lineHeights)
 		drawCRSerialCode(d, lineLeft - 7, 1080);
-		if (drawParameters.showSoldPlaceDown) {
-			drawCRSoldPlaceDown(d, 930, 1080);
-		} else {
-			drawCRPurchaseCert(d, 930, 1080);
-		}
+		drawCRSoldPlaceDown(d, 930, 1080);
+
 		onDone?.();
 	};
 
