@@ -13,6 +13,7 @@ import { draw1996CRWideTicketFace } from './drawerForEachTicketVersion/Ver1996Dr
 import { draw1997CRWideTicketFace } from './drawerForEachTicketVersion/Ver1997Drawer';
 import { draw2000CRWideTicketFace } from './drawerForEachTicketVersion/Ver2000Drawer';
 import { draw2006CRWideTicketFace } from './drawerForEachTicketVersion/Ver2006Drawer';
+import { draw2007CRWideTicketFace } from './drawerForEachTicketVersion/Ver2007Drawer';
 
 export const HuawenXinwei = localFonts({
 	src: '../../../assets/fonts/STXINWEI.woff2',
@@ -156,6 +157,9 @@ export const drawCRWideTicket = (
 				break;
 			case CRWideTicketVersion.V2006:
 				draw2006CRWideTicketFace(drawerContext);
+				break;
+			case CRWideTicketVersion.V2007:
+				draw2007CRWideTicketFace(drawerContext);
 				break;
 			case CRWideTicketVersion.Default:
 			default:
