@@ -1,9 +1,12 @@
-import cr_red_preview from '../../../assets/tickets_preview/cr_red.png';
-import cr_blue_preview from '../../../assets/tickets_preview/cr_blue.png';
-import cr_mag_blue_preview from '../../../assets/tickets_preview/cr_mag_blue.png';
-import cr_mag_red_preview from '../../../assets/tickets_preview/cr_mag_red.png';
-import cr_preview from '../../../assets/tickets_preview/cr.png';
-import cr_mag_preview from '../../../assets/tickets_preview/cr_mag.png';
+import preview1996 from '../../../assets/tickets_preview/cr/1996.png';
+import preview1997 from '../../../assets/tickets_preview/cr/1997.png';
+import preview2000 from '../../../assets/tickets_preview/cr/2000.png';
+import preview2006 from '../../../assets/tickets_preview/cr/2006.png';
+import preview2007 from '../../../assets/tickets_preview/cr/2007.png';
+import preview2009 from '../../../assets/tickets_preview/cr/2009.png';
+import preview2011 from '../../../assets/tickets_preview/cr/2011.png';
+import preview2015 from '../../../assets/tickets_preview/cr/2015.png';
+import preview2022 from '../../../assets/tickets_preview/cr/2022.png';
 import './index.css';
 import { CRWideTicketVersion } from './type';
 
@@ -16,63 +19,69 @@ const bgInfos = [
 	{
 		id: '1996',
 		title: '1996版',
-		img: cr_red_preview.src,
+		img: preview1996.src,
 		value: CRWideTicketVersion.V1996,
 		disabled: false,
 	},
 	{
 		id: '1997',
 		title: '1997版',
-		img: cr_blue_preview.src,
+		img: preview1997.src,
 		value: CRWideTicketVersion.V1997,
 	},
 	{
 		id: '2000',
 		title: '2000版',
-		img: cr_blue_preview.src,
+		img: preview2000.src,
 		value: CRWideTicketVersion.V2000,
 	},
 	{
 		id: '2006',
 		title: '2006版',
-		img: cr_mag_red_preview.src,
+		img: preview2006.src,
 		value: CRWideTicketVersion.V2006,
 	},
 	{
 		id: '2007',
 		title: '2007版',
-		img: cr_mag_red_preview.src,
+		img: preview2007.src,
 		value: CRWideTicketVersion.V2007,
 	},
 	{
 		id: '2007HX',
 		title: '2007和谐号',
-		img: cr_mag_red_preview.src,
+		img: preview2007.src,
 		value: CRWideTicketVersion.V2007HX,
 	},
 	{
 		id: '2009',
 		title: '2009版',
-		img: cr_mag_blue_preview.src,
+		img: preview2009.src,
 		value: CRWideTicketVersion.V2009,
 	},
 	{
 		id: '2011',
 		title: '2011版',
-		img: cr_preview.src,
+		img: preview2011.src,
 		value: CRWideTicketVersion.V2011,
 	},
 	{
 		id: '2015',
 		title: '2015版',
-		img: cr_mag_preview.src,
+		img: preview2015.src,
 		value: CRWideTicketVersion.V2015,
 	},
 	{
 		id: '2022',
 		title: '2022版',
-		img: cr_mag_preview.src,
+		img: preview2022.src,
 		value: CRWideTicketVersion.V2022,
+	},
+	{
+		id: 'default',
+		title: '通用版',
+		img: preview2022.src,
+		value: CRWideTicketVersion.Default,
 	},
 ];
 
