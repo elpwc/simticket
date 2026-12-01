@@ -6,11 +6,11 @@ import Toggle from '../../../../InfrastructureCompo/Toggle';
 import { DescriptionButton } from '@/components/InfrastructureCompo/DescriptionButton';
 import { purchaseMethodList } from '../../value';
 import { PurchaseMethod } from '../../type';
-import { EditorProps } from './EditorProps';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
 
-type PurchaseMethodFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'>;
+type CRWideTicket_PurchaseMethodFieldsProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters'>;
 
-export const PurchaseMethodFields = ({ drawParameters, setDrawParameters }: PurchaseMethodFieldsProps) => {
+export const CRWideTicket_PurchaseMethodFields = ({ drawParameters, setDrawParameters }: CRWideTicket_PurchaseMethodFieldsProps) => {
 	const { t } = useLocale();
 
 	return (

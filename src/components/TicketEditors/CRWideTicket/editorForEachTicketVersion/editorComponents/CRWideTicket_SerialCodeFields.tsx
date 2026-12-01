@@ -3,11 +3,11 @@
 import { useLocale } from '@/utils/hooks/useLocale';
 import { TicketFormLabel } from '../../../../TicketEditorCompo/EditorShell';
 import { getRandomCRTicketNo } from '../../utils';
-import { EditorProps } from './EditorProps';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
 
-type SerialCodeFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters' | 'TMIS' | 'setTMIS' | 'machineNo' | 'setMachineNo' | 'purchaseDate' | 'setPurchaseDate'>;
+type CRWideTicket_SerialCodeFieldsProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters' | 'TMIS' | 'setTMIS' | 'machineNo' | 'setMachineNo' | 'purchaseDate' | 'setPurchaseDate'>;
 
-export const SerialCodeFields = ({ drawParameters, setDrawParameters, TMIS, setTMIS, machineNo, setMachineNo, purchaseDate, setPurchaseDate }: SerialCodeFieldsProps) => {
+export const CRWideTicket_SerialCodeFields = ({ drawParameters, setDrawParameters, TMIS, setTMIS, machineNo, setMachineNo, purchaseDate, setPurchaseDate }: CRWideTicket_SerialCodeFieldsProps) => {
 	const { t } = useLocale();
 
 	return (

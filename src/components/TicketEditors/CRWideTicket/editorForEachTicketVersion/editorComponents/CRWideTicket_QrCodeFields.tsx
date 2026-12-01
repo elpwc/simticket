@@ -3,11 +3,11 @@
 import { useLocale } from '@/utils/hooks/useLocale';
 import { TicketFormLabel } from '../../../../TicketEditorCompo/EditorShell';
 import Toggle from '../../../../InfrastructureCompo/Toggle';
-import { EditorProps } from './EditorProps';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
 
-type QrCodeFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'>;
+type CRWideTicket_QrCodeFieldsProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters'>;
 
-export const QrCodeFields = ({ drawParameters, setDrawParameters }: QrCodeFieldsProps) => {
+export const CRWideTicket_QrCodeFields = ({ drawParameters, setDrawParameters }: CRWideTicket_QrCodeFieldsProps) => {
 	const { t } = useLocale();
 
 	return (

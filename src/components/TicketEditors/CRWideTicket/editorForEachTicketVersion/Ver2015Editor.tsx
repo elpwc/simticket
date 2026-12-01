@@ -2,9 +2,9 @@
 
 import { useLocale } from '@/utils/hooks/useLocale';
 import { EditorFormShell } from '../../../TicketEditorCompo/EditorShell';
-import { EditorProps, TicketFaceFields, StationInfoFields, TrainInfoFields, PurchaseInfoFields, SerialInfoFields } from './editorComponents';
+import { CRWideTicket_EditorProps, CRWideTicket_TicketFaceFields, CRWideTicket_StationInfoFields, CRWideTicket_TrainInfoFields, CRWideTicket_PurchaseInfoFields, CRWideTicket_SerialInfoFields } from './editorComponents';
 
-export const Ver2015Editor = ({ drawParameters, setDrawParameters, offsetContent, setOffsetContent, TMIS, setTMIS, machineNo, setMachineNo, purchaseDate, setPurchaseDate }: EditorProps) => {
+export const Ver2015Editor = ({ drawParameters, setDrawParameters, offsetContent, setOffsetContent, TMIS, setTMIS, machineNo, setMachineNo, purchaseDate, setPurchaseDate }: CRWideTicket_EditorProps) => {
 	const { t } = useLocale();
 
 	return (
@@ -22,15 +22,15 @@ export const Ver2015Editor = ({ drawParameters, setDrawParameters, offsetContent
             {t('editor.cr.jisuanjikepiao2010.shell.randomPreset')}
           </button>
         </div> */}
-				<TicketFaceFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} offsetContent={offsetContent} setOffsetContent={setOffsetContent} showHkWestKowloonStyle />
-				<StationInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} showForeignNameInputs />
-				<TrainInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} />
+				<CRWideTicket_TicketFaceFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} offsetContent={offsetContent} setOffsetContent={setOffsetContent} showHkWestKowloonStyle />
+				<CRWideTicket_StationInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} showForeignNameInputs />
+				<CRWideTicket_TrainInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} />
 			</EditorFormShell.Section>
 			<EditorFormShell.Section id="purchase" label={t('editor.cr.jisuanjikepiao2010.shell.purchase')} description={t('editor.cr.jisuanjikepiao2010.shell.purchaseDesc')}>
-				<PurchaseInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} showRightUpContent showSoldPlaceDown={false} />
+				<CRWideTicket_PurchaseInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} showRightUpContent showSoldPlaceDown={false} />
 			</EditorFormShell.Section>
 			<EditorFormShell.Section id="serial" label={t('editor.cr.jisuanjikepiao2010.shell.serial')} description={t('editor.cr.jisuanjikepiao2010.shell.serialDesc')}>
-				<SerialInfoFields
+				<CRWideTicket_SerialInfoFields
 					drawParameters={drawParameters}
 					setDrawParameters={setDrawParameters}
 					TMIS={TMIS}

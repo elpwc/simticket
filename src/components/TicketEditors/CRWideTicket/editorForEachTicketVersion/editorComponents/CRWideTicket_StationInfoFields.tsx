@@ -10,15 +10,15 @@ import ElementAddedDate from '@/components/TicketEditorCompo/ElementAddedDate';
 import { CRWideTicketTongpiaoTypeSelector } from '../../CRWideTicketTongpiaoTypeSelector';
 import { CR_TONGPIAO_TRAIN_TYPES } from '../../value';
 import { TongPiaoStyle } from '../../type';
-import { EditorProps } from './EditorProps';
-import { WeibeitiToggle } from './WeibeitiToggle';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
+import { CRWideTicket_WeibeitiToggle } from './CRWideTicket_WeibeitiToggle';
 
-type StationInfoFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'> & {
+type CRWideTicket_StationInfoFieldsProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters'> & {
 	showForeignNameInputs?: boolean;
 	showZhanEnglishToggles?: boolean;
 };
 
-export const StationInfoFields = ({ drawParameters, setDrawParameters, showForeignNameInputs, showZhanEnglishToggles }: StationInfoFieldsProps) => {
+export const CRWideTicket_StationInfoFields = ({ drawParameters, setDrawParameters, showForeignNameInputs, showZhanEnglishToggles }: CRWideTicket_StationInfoFieldsProps) => {
 	const { t } = useLocale();
 
 	return (
@@ -65,7 +65,7 @@ export const StationInfoFields = ({ drawParameters, setDrawParameters, showForei
 							/>
 						</TicketFormLabel>
 					)}
-					<WeibeitiToggle
+					<CRWideTicket_WeibeitiToggle
 						value={drawParameters.doUseHuaWenXinWei1}
 						onChange={(value) => {
 							setDrawParameters((prev) => ({
@@ -129,7 +129,7 @@ export const StationInfoFields = ({ drawParameters, setDrawParameters, showForei
 									/>
 								</TicketFormLabel>
 							)}
-							<WeibeitiToggle
+							<CRWideTicket_WeibeitiToggle
 								value={drawParameters.doUseHuaWenXinWei2}
 								onChange={(value) => {
 									setDrawParameters((prev) => ({
@@ -196,7 +196,7 @@ export const StationInfoFields = ({ drawParameters, setDrawParameters, showForei
 											/>
 										</TicketFormLabel>
 									)}
-									<WeibeitiToggle
+									<CRWideTicket_WeibeitiToggle
 										value={drawParameters.doUseHuaWenXinWei2}
 										onChange={(value) => {
 											setDrawParameters((prev) => ({

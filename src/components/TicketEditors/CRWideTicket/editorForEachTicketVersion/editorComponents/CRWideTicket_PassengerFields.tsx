@@ -3,11 +3,11 @@
 import { useLocale } from '@/utils/hooks/useLocale';
 import { TicketFormLabel } from '../../../../TicketEditorCompo/EditorShell';
 import Toggle from '../../../../InfrastructureCompo/Toggle';
-import { EditorProps } from './EditorProps';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
 
-type PassengerFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'>;
+type CRWideTicket_PassengerFieldsProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters'>;
 
-export const PassengerFields = ({ drawParameters, setDrawParameters }: PassengerFieldsProps) => {
+export const CRWideTicket_PassengerFields = ({ drawParameters, setDrawParameters }: CRWideTicket_PassengerFieldsProps) => {
 	const { t } = useLocale();
 
 	return (

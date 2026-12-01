@@ -1,11 +1,11 @@
 'use client';
 
 import { getRandomCRTicketNo } from '../../utils';
-import { EditorProps } from './EditorProps';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
 
-type TicketNoInputProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'>;
+type CRWideTicket_TicketNoInputProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters'>;
 
-export const TicketNoInput = ({ drawParameters, setDrawParameters }: TicketNoInputProps) => {
+export const CRWideTicket_TicketNoInput = ({ drawParameters, setDrawParameters }: CRWideTicket_TicketNoInputProps) => {
 	return (
 		<div className="flex">
 			<input

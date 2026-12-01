@@ -5,12 +5,12 @@ import Toggle from '../../../../InfrastructureCompo/Toggle';
 import { DescriptionButton } from '@/components/InfrastructureCompo/DescriptionButton';
 import { HuawenXinwei } from '../../draw';
 
-type WeibeitiToggleProps = {
+type CRWideTicket_WeibeitiToggleProps = {
 	value: boolean;
 	onChange: (value: boolean) => void;
 };
 
-export const WeibeitiToggle = ({ value, onChange }: WeibeitiToggleProps) => {
+export const CRWideTicket_WeibeitiToggle = ({ value, onChange }: CRWideTicket_WeibeitiToggleProps) => {
 	const { t } = useLocale();
 
 	return (

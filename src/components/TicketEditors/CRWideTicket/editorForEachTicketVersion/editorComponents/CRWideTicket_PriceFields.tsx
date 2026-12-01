@@ -4,13 +4,13 @@ import { useLocale } from '@/utils/hooks/useLocale';
 import { TicketFormLabel } from '../../../../TicketEditorCompo/EditorShell';
 import PrettyInputRadioGroup from '../../../../InfrastructureCompo/PrettyInputRadioGroup/PrettyInputRadioGroup';
 import { CROldPriceType } from '../../type';
-import { EditorProps } from './EditorProps';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
 
-type PriceFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'> & {
+type CRWideTicket_PriceFieldsProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters'> & {
 	showPriceType?: boolean;
 };
 
-export const PriceFields = ({ drawParameters, setDrawParameters, showPriceType }: PriceFieldsProps) => {
+export const CRWideTicket_PriceFields = ({ drawParameters, setDrawParameters, showPriceType }: CRWideTicket_PriceFieldsProps) => {
 	const { t } = useLocale();
 
 	return (

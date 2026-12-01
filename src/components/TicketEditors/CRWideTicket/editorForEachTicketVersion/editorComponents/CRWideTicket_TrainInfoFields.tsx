@@ -9,11 +9,11 @@ import PrettyInputRadioGroup from '../../../../InfrastructureCompo/PrettyInputRa
 import { DescriptionButton } from '@/components/InfrastructureCompo/DescriptionButton';
 import { CRWideTicketTrainTypeSelector } from '../../CRWideTicketTrainTypeSelector';
 import { CR_TRAIN_TYPE_ARRAY, seatType, sleepingCarSeatType } from '../../value';
-import { EditorProps } from './EditorProps';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
 
-type TrainInfoFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'>;
+type CRWideTicket_TrainInfoFieldsProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters'>;
 
-export const TrainInfoFields = ({ drawParameters, setDrawParameters }: TrainInfoFieldsProps) => {
+export const CRWideTicket_TrainInfoFields = ({ drawParameters, setDrawParameters }: CRWideTicket_TrainInfoFieldsProps) => {
 	const { t } = useLocale();
 
 	return (

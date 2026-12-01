@@ -7,16 +7,16 @@ import TitleContainer from '../../../../InfrastructureCompo/TitleContainer';
 import PrettyInputRadioGroup from '../../../../InfrastructureCompo/PrettyInputRadioGroup/PrettyInputRadioGroup';
 import { CRWideTicketBgSelector } from '../../CRWideTicketBgSelector';
 import { CRTicketBackGround, CRTicketType, TongPiaoStyle } from '../../type';
-import { EditorProps } from './EditorProps';
-import { OffsetFields } from './OffsetFields';
-import { TicketNoInput } from './TicketNoInput';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
+import { CRWideTicket_OffsetFields } from './CRWideTicket_OffsetFields';
+import { CRWideTicket_TicketNoInput } from './CRWideTicket_TicketNoInput';
 
-type TicketFaceFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters' | 'offsetContent' | 'setOffsetContent'> & {
+type CRWideTicket_TicketFaceFieldsProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters' | 'offsetContent' | 'setOffsetContent'> & {
 	showHkWestKowloonStyle?: boolean;
 	showTicketType?: boolean;
 };
 
-export const TicketFaceFields = ({ drawParameters, setDrawParameters, offsetContent, setOffsetContent, showHkWestKowloonStyle, showTicketType }: TicketFaceFieldsProps) => {
+export const CRWideTicket_TicketFaceFields = ({ drawParameters, setDrawParameters, offsetContent, setOffsetContent, showHkWestKowloonStyle, showTicketType }: CRWideTicket_TicketFaceFieldsProps) => {
 	const { t } = useLocale();
 
 	return (
@@ -33,10 +33,10 @@ export const TicketFaceFields = ({ drawParameters, setDrawParameters, offsetCont
 				/>
 			</TicketFormLabel>
 			<TicketFormLabel label={t('editor.common.ticketFace.offset')}>
-				<OffsetFields offsetContent={offsetContent} setOffsetContent={setOffsetContent} />
+				<CRWideTicket_OffsetFields offsetContent={offsetContent} setOffsetContent={setOffsetContent} />
 			</TicketFormLabel>
 			<TicketFormLabel label={t('editor.common.ticketNoInfo.ticketNo')}>
-				<TicketNoInput drawParameters={drawParameters} setDrawParameters={setDrawParameters} />
+				<CRWideTicket_TicketNoInput drawParameters={drawParameters} setDrawParameters={setDrawParameters} />
 			</TicketFormLabel>
 			<TicketFormLabel
 				label={

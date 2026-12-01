@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction } from 'react';
 import { CRWideTicketDrawParameters } from '../../type';
 
-export type EditorProps = {
+export type CRWideTicket_EditorProps = {
 	drawParameters: CRWideTicketDrawParameters;
 	setDrawParameters: Dispatch<SetStateAction<CRWideTicketDrawParameters>>;
 	offsetContent: string[];

@@ -5,13 +5,13 @@ import { TicketFormLabel } from '../../../../TicketEditorCompo/EditorShell';
 import Toggle from '../../../../InfrastructureCompo/Toggle';
 import PrettyInputRadioGroup from '../../../../InfrastructureCompo/PrettyInputRadioGroup/PrettyInputRadioGroup';
 import { RightUpContentType } from '../../type';
-import { EditorProps } from './EditorProps';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
 
-type RightUpContentFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'> & {
+type CRWideTicket_RightUpContentFieldsProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters'> & {
 	showSoldPlaceDown?: boolean;
 };
 
-export const RightUpContentFields = ({ drawParameters, setDrawParameters, showSoldPlaceDown = true }: RightUpContentFieldsProps) => {
+export const CRWideTicket_RightUpContentFields = ({ drawParameters, setDrawParameters, showSoldPlaceDown = true }: CRWideTicket_RightUpContentFieldsProps) => {
 	const { t } = useLocale();
 
 	return (

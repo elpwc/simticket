@@ -5,11 +5,11 @@ import { TicketFormLabel } from '../../../../TicketEditorCompo/EditorShell';
 import { Divider } from '../../../../InfrastructureCompo/Divider';
 import PrettyInputRadioGroup from '../../../../InfrastructureCompo/PrettyInputRadioGroup/PrettyInputRadioGroup';
 import { info1List, info2List, info3List } from '../../value';
-import { EditorProps } from './EditorProps';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
 
-type InfoFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'>;
+type CRWideTicket_InfoFieldsProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters'>;
 
-export const InfoFields = ({ drawParameters, setDrawParameters }: InfoFieldsProps) => {
+export const CRWideTicket_InfoFields = ({ drawParameters, setDrawParameters }: CRWideTicket_InfoFieldsProps) => {
 	const { t } = useLocale();
 
 	return (

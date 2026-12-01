@@ -6,11 +6,11 @@ import { TicketFormLabel } from '../../../../TicketEditorCompo/EditorShell';
 import Toggle from '../../../../InfrastructureCompo/Toggle';
 import PrettyInputRadioGroup from '../../../../InfrastructureCompo/PrettyInputRadioGroup/PrettyInputRadioGroup';
 import { messageList } from '../../value';
-import { EditorProps } from './EditorProps';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
 
-type MessageFieldsProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'>;
+type CRWideTicket_MessageFieldsProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters'>;
 
-export const MessageFields = ({ drawParameters, setDrawParameters }: MessageFieldsProps) => {
+export const CRWideTicket_MessageFields = ({ drawParameters, setDrawParameters }: CRWideTicket_MessageFieldsProps) => {
 	const { t } = useLocale();
 
 	return (

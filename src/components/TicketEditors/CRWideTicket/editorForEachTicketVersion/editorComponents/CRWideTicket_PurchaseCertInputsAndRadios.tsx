@@ -4,11 +4,11 @@ import { useLocale } from '@/utils/hooks/useLocale';
 import { TicketFormLabel } from '../../../../TicketEditorCompo/EditorShell';
 import PrettyInputRadioGroup from '../../../../InfrastructureCompo/PrettyInputRadioGroup/PrettyInputRadioGroup';
 import { purchaseCertTypeList, purchasePassportNationList } from '../../value';
-import { EditorProps } from './EditorProps';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
 
-type PurchaseCertInputsAndRadiosProps = Pick<EditorProps, 'drawParameters' | 'setDrawParameters'>;
+type CRWideTicket_PurchaseCertInputsAndRadiosProps = Pick<CRWideTicket_EditorProps, 'drawParameters' | 'setDrawParameters'>;
 
-export const PurchaseCertInputsAndRadios = ({ drawParameters, setDrawParameters }: PurchaseCertInputsAndRadiosProps) => {
+export const CRWideTicket_PurchaseCertInputsAndRadios = ({ drawParameters, setDrawParameters }: CRWideTicket_PurchaseCertInputsAndRadiosProps) => {
 	const { t } = useLocale();
 
 	return (

@@ -1,10 +1,10 @@
 'use client';
 
-import { EditorProps } from './EditorProps';
+import { CRWideTicket_EditorProps } from './CRWideTicket_EditorProps';
 
-type OffsetFieldsProps = Pick<EditorProps, 'offsetContent' | 'setOffsetContent'>;
+type CRWideTicket_OffsetFieldsProps = Pick<CRWideTicket_EditorProps, 'offsetContent' | 'setOffsetContent'>;
 
-export const OffsetFields = ({ offsetContent, setOffsetContent }: OffsetFieldsProps) => {
+export const CRWideTicket_OffsetFields = ({ offsetContent, setOffsetContent }: CRWideTicket_OffsetFieldsProps) => {
 	return (
 		<div className="flex grid-cols-3">
 			<label className="flex items-center">
