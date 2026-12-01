@@ -18,6 +18,7 @@ import { draw2009CRWideTicketFace } from './drawerForEachTicketVersion/Ver2009Dr
 import { draw2011CRWideTicketFace } from './drawerForEachTicketVersion/Ver2011Drawer';
 import { draw2015CRWideTicketFace } from './drawerForEachTicketVersion/Ver2015Drawer';
 import { draw2022CRWideTicketFace } from './drawerForEachTicketVersion/Ver2022Drawer';
+import { draw2007HXCRWideTicketFace } from './drawerForEachTicketVersion/Ver2007HXDrawer';
 
 export const HuawenXinwei = localFonts({
 	src: '../../../assets/fonts/STXINWEI.woff2',
@@ -36,6 +37,9 @@ export const TicketNoFont = localFonts({
 });
 export const TrainCodeFont = localFonts({
 	src: '../../../assets/fonts/traincode.woff2',
+});
+export const HexiehaoLisu = localFonts({
+	src: '../../../assets/fonts/hexiehao-LiSu.woff2',
 });
 
 export const drawCRWideTicket = (
@@ -68,6 +72,7 @@ export const drawCRWideTicket = (
 			{ name: 'HeiTi', file: '../../../assets/fonts/simhei.woff2' },
 			{ name: 'TicketNoFont', file: '../../../assets/fonts/cr_ticketNo.woff2' },
 			{ name: 'TrainCodeFont', file: '../../../assets/fonts/traincode.woff2' },
+			{ name: 'HexiehaoLisu', file: '../../../assets/fonts/hexiehao-LiSu.woff2' },
 		],
 		() => {
 			onFontLoadStart?.();
@@ -164,6 +169,9 @@ export const drawCRWideTicket = (
 				break;
 			case CRWideTicketVersion.V2007:
 				draw2007CRWideTicketFace(drawerContext);
+				break;
+			case CRWideTicketVersion.V2007HX:
+				draw2007HXCRWideTicketFace(drawerContext);
 				break;
 			case CRWideTicketVersion.V2009:
 				draw2009CRWideTicketFace(drawerContext);

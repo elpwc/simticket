@@ -49,7 +49,7 @@ const bgInfos = [
 	},
 	{
 		id: '2007HX',
-		title: '2007和谐号',
+		title: '和谐号',
 		img: preview2007.src,
 		value: CRWideTicketVersion.V2007HX,
 	},

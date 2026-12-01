@@ -293,7 +293,7 @@ const toTrainTypeShort = (letter: string) => {
 };
 
 /** 车次（带字母 / 不带字母）。基准为 routeIdentifierX/Y */
-export const drawCRRouteIdentifier = (d: CRDrawerTools, x: number, y: number, is1996: boolean = false) => {
+export const drawCRRouteIdentifier = (d: CRDrawerTools, x: number, y: number, is1996: boolean = false, is2007HX: boolean = false) => {
 	const { ctx, resizedFont, offsetScaleX, offsetScaleY, resizedScaleX, drawParameters } = d;
 	const routeIdentifierFirstChar = drawParameters.routeIdentifier.substring(0, 1);
 	const routeIdentifierNumbersChar = drawParameters.routeIdentifier.substring(1, drawParameters.routeIdentifier.length);
@@ -306,12 +306,17 @@ export const drawCRRouteIdentifier = (d: CRDrawerTools, x: number, y: number, is
 		if (alignCenterOffset < 0) {
 			alignCenterOffset = 0;
 		}
-		if (is1996) {
-			ctx.font = `${resizedFont(7.1, 'HeiTi', true)}`;
+		if (is2007HX && routeIdentifierFirstChar === 'D') {
+			ctx.font = `${resizedFont(11.5, 'TrainCodeFont')}`;
+			drawText(ctx, routeIdentifierFirstChar, offsetScaleX(x + alignCenterOffset - 75), offsetScaleY(y + 10), resizedScaleX(130), TextAlign.Left, DrawTextMethod.fillText, 0, 0, 10, 1, false);
 		} else {
-			ctx.font = `${resizedFont(7.1, 'TrainCodeFont')}`;
+			if (is1996) {
+				ctx.font = `${resizedFont(7.1, 'HeiTi', true)}`;
+			} else {
+				ctx.font = `${resizedFont(7.1, 'TrainCodeFont')}`;
+			}
+			ctx.fillText(is1996 ? toTrainTypeShort(routeIdentifierFirstChar) : routeIdentifierFirstChar, offsetScaleX(x + alignCenterOffset), offsetScaleY(y), resizedScaleX(64));
 		}
-		ctx.fillText(is1996 ? toTrainTypeShort(routeIdentifierFirstChar) : routeIdentifierFirstChar, offsetScaleX(x + alignCenterOffset), offsetScaleY(y), resizedScaleX(64));
 		if (is1996) {
 			ctx.font = `${resizedFont(8, 'HeiTi', true)}`;
 		} else {
@@ -760,4 +765,11 @@ export const drawCRFlipBody = (d: CRDrawerTools, x: number, y: number, text: str
 	const { ctx, resizedFont, offsetScaleX, offsetScaleY, resizedScaleX } = d;
 	ctx.font = `${resizedFont(4.2, 'SongTi')}`;
 	drawText(ctx, text, offsetScaleX(x, false), offsetScaleY(y, false), resizedScaleX(1568 - 127), TextAlign.Left, DrawTextMethod.fillText, 0, 1.25);
+};
+
+/** 和谐号 */
+export const drawCRHexiehaoLisu = (d: CRDrawerTools, x: number, y: number) => {
+	const { ctx, resizedFont, offsetScaleX, offsetScaleY, resizedScaleX } = d;
+	ctx.font = `${resizedFont(9, 'HexiehaoLisu')}`;
+	drawText(ctx, '和谐号', offsetScaleX(x, false), offsetScaleY(y, false), resizedScaleX(1568 - 127), TextAlign.Left, DrawTextMethod.fillText, 0, 1.25);
 };
