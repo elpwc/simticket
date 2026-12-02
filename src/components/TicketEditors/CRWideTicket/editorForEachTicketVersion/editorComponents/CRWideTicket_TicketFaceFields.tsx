@@ -144,7 +144,7 @@ export const CRWideTicket_TicketFaceFields = ({ drawParameters, setDrawParameter
 				</div>
 			)}
 
-			{showTicketType && (
+			{false /* showTicketType 还未开发完，暂时不显示 */ && (
 				<TicketFormLabel label={'车票类型'}>
 					<PrettyInputRadioGroup
 						value={drawParameters.ticketType}

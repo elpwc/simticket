@@ -22,7 +22,7 @@ export const Ver2015Editor = ({ drawParameters, setDrawParameters, offsetContent
             {t('editor.cr.jisuanjikepiao2010.shell.randomPreset')}
           </button>
         </div> */}
-				<CRWideTicket_TicketFaceFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} offsetContent={offsetContent} setOffsetContent={setOffsetContent} showHkWestKowloonStyle />
+				<CRWideTicket_TicketFaceFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} offsetContent={offsetContent} setOffsetContent={setOffsetContent} showHkWestKowloonStyle showTicketType/>
 				<CRWideTicket_StationInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} showForeignNameInputs />
 				<CRWideTicket_TrainInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} />
 			</EditorFormShell.Section>

@@ -2,11 +2,29 @@
 
 import { useLocale } from '@/utils/hooks/useLocale';
 import { EditorFormShell } from '../../../TicketEditorCompo/EditorShell';
-import { CRWideTicket_EditorProps, CRWideTicket_TicketFaceFields, CRWideTicket_StationInfoFields, CRWideTicket_TrainInfoFields, CRWideTicket_PurchaseInfoFields, CRWideTicket_SerialInfoFields } from './editorComponents';
+import {
+	CRWideTicket_EditorProps,
+	CRWideTicket_TicketFaceFields,
+	CRWideTicket_StationInfoFields,
+	CRWideTicket_TrainInfoFields,
+	CRWideTicket_PurchaseInfoFields,
+	CRWideTicket_SerialInfoFields,
+} from './editorComponents';
 
 export type { CRWideTicket_EditorProps };
 
-export const DefaultEditor = ({ drawParameters, setDrawParameters, offsetContent, setOffsetContent, TMIS, setTMIS, machineNo, setMachineNo, purchaseDate, setPurchaseDate }: CRWideTicket_EditorProps) => {
+export const DefaultEditor = ({
+	drawParameters,
+	setDrawParameters,
+	offsetContent,
+	setOffsetContent,
+	TMIS,
+	setTMIS,
+	machineNo,
+	setMachineNo,
+	purchaseDate,
+	setPurchaseDate,
+}: CRWideTicket_EditorProps) => {
 	const { t } = useLocale();
 
 	return (
@@ -30,6 +48,7 @@ export const DefaultEditor = ({ drawParameters, setDrawParameters, offsetContent
 					offsetContent={offsetContent}
 					setOffsetContent={setOffsetContent}
 					showHkWestKowloonStyle
+					showTicketType
 				/>
 				<CRWideTicket_StationInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} showForeignNameInputs showZhanEnglishToggles />
 				<CRWideTicket_TrainInfoFields drawParameters={drawParameters} setDrawParameters={setDrawParameters} />
