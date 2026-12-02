@@ -120,6 +120,9 @@ export default function CRWideTicket() {
 			isFlipSide,
 			() => {},
 			() => {
+				setIsBgImageLoading(true);
+			},
+			() => {
 				setIsBgImageLoading(false);
 			},
 		);

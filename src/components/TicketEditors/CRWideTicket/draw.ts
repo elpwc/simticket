@@ -211,17 +211,26 @@ export const drawCRWideTicket = (
 			case CRTicketBackGround.SoftRed:
 			case CRTicketBackGround.SoftBlue:
 			case CRTicketBackGround.MagRed:
-			case CRTicketBackGround.MagBlue:
-				// 有背景的
-				bg.onload = () => {
-					onBgImageLoaded?.();
+			case CRTicketBackGround.MagBlue: {
+				// 有背景的：等图片就绪后再绘制，绘制完成后再结束 loading（首次解码/绘制可能较慢）
+				const finishWithBg = () => {
 					drawByVersion();
+					onBgImageLoaded?.();
 				};
+				if (bg.complete && bg.naturalWidth > 0) {
+					finishWithBg();
+				} else {
+					bg.onload = finishWithBg;
+					bg.onerror = () => {
+						onBgImageLoaded?.();
+					};
+				}
 				break;
+			}
 			case CRTicketBackGround.MagNoneBackground:
 			case CRTicketBackGround.SoftNoneBackground:
-				onBgImageLoaded?.();
 				drawByVersion();
+				onBgImageLoaded?.();
 				break;
 		}
 	}

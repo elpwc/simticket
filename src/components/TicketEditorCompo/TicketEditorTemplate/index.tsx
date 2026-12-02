@@ -104,10 +104,10 @@ export default ({
 
 	// 窄屏：根据预览区实际高度，让分组 Tab 始终贴在预览区下方
 	useEffect(() => {
-		if (!isCompactEditor) return;
+		if (!isCompactEditor) return undefined;
 		const previewEl = mobilePreviewRef.current;
 		const rootEl = previewEl?.closest('.editor-template--compact') as HTMLElement | null;
-		if (!previewEl || !rootEl) return;
+		if (!previewEl || !rootEl) return undefined;
 
 		const syncNavOffset = () => {
 			rootEl.style.setProperty('--editor-mobile-section-nav-top', `calc(var(--editor-mobile-header-height) + ${previewEl.offsetHeight}px)`);
@@ -116,7 +116,9 @@ export default ({
 		syncNavOffset();
 		const observer = new ResizeObserver(syncNavOffset);
 		observer.observe(previewEl);
-		return () => observer.disconnect();
+		return () => {
+			observer.disconnect();
+		};
 	}, [isCompactEditor, previewExpanded]);
 
 	const increaseScale = () => {
