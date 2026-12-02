@@ -7,6 +7,7 @@ import { getTicketType, TicketEditorKey } from './companies';
 const ticketEditors: Record<TicketEditorKey, ComponentType> = {
 	CRWideTicket,
 	JRWideTicket,
+	CRCardTicket: UnderConstruction,
 };
 
 export function getTicketEditor(companyId: number, ticketId: number): ComponentType {
