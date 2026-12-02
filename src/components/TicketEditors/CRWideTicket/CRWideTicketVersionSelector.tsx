@@ -9,11 +9,11 @@ import preview2011 from '../../../assets/tickets_preview/cr/2011.png';
 import preview2015 from '../../../assets/tickets_preview/cr/2015.png';
 import preview2022 from '../../../assets/tickets_preview/cr/2022.png';
 import './index.css';
-import { CRWideTicketVersion } from './type';
+import { CRTicketBackGround, CRWideTicketVersion } from './type';
 
 interface Props {
 	value: CRWideTicketVersion;
-	onChange: (value: CRWideTicketVersion) => void;
+	onChange: (value: CRWideTicketVersion, defaultBg: CRTicketBackGround) => void;
 }
 
 const bgInfos = [
@@ -22,6 +22,7 @@ const bgInfos = [
 		title: '1996版',
 		img: preview1996.src,
 		value: CRWideTicketVersion.V1996,
+		defaultBg: CRTicketBackGround.SoftBlue,
 		disabled: false,
 	},
 	{
@@ -29,60 +30,70 @@ const bgInfos = [
 		title: '1997版',
 		img: preview1997.src,
 		value: CRWideTicketVersion.V1997,
+		defaultBg: CRTicketBackGround.SoftRed,
 	},
 	{
 		id: '2000',
 		title: '2000版',
 		img: preview2000.src,
 		value: CRWideTicketVersion.V2000,
+		defaultBg: CRTicketBackGround.SoftRed,
 	},
 	{
 		id: '2006',
 		title: '2006版',
 		img: preview2006.src,
 		value: CRWideTicketVersion.V2006,
+		defaultBg: CRTicketBackGround.SoftRed,
 	},
 	{
 		id: '2007',
 		title: '2007版',
 		img: preview2007.src,
 		value: CRWideTicketVersion.V2007,
+		defaultBg: CRTicketBackGround.SoftRed,
 	},
 	{
 		id: '2007HX',
 		title: '和谐号',
 		img: preview2007HX.src,
 		value: CRWideTicketVersion.V2007HX,
+		defaultBg: CRTicketBackGround.MagBlue,
 	},
 	{
 		id: '2009',
 		title: '2009版',
 		img: preview2009.src,
 		value: CRWideTicketVersion.V2009,
+		defaultBg: CRTicketBackGround.MagBlue,
 	},
 	{
 		id: '2011',
 		title: '2011版',
 		img: preview2011.src,
 		value: CRWideTicketVersion.V2011,
+		defaultBg: CRTicketBackGround.MagBlue,
 	},
 	{
 		id: '2015',
 		title: '2015版',
 		img: preview2015.src,
 		value: CRWideTicketVersion.V2015,
+		defaultBg: CRTicketBackGround.MagBlue,
 	},
 	{
 		id: '2022',
 		title: '2022版',
 		img: preview2022.src,
 		value: CRWideTicketVersion.V2022,
+		defaultBg: CRTicketBackGround.MagBlue,
 	},
 	{
 		id: 'default',
 		title: '通用版',
 		img: preview2022.src,
 		value: CRWideTicketVersion.Default,
+		defaultBg: CRTicketBackGround.MagBlue,
 	},
 ];
 
@@ -96,7 +107,7 @@ export const CRWideTicketVersionSelector = ({ value, onChange }: Props) => {
 						key={bgInfo.id}
 						onClick={() => {
 							if (bgInfo.disabled !== true) {
-								onChange(bgInfo.value);
+								onChange(bgInfo.value, bgInfo.defaultBg);
 							}
 						}}
 					>

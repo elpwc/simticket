@@ -119,16 +119,14 @@ export const draw2000CRWideTicketFace = (d: CRDrawerContext) => {
 		drawCRRouteIdentifier(d, routeIdentifierX, routeIdentifierY, false);
 
 		let lineOffsetPx = 0;
-		if (drawParameters.tongpiaoStyle !== TongPiaoStyle.None) {
+		if (drawParameters.tongpiaoStyle === TongPiaoStyle.Old) {
 			// 旧通票 经由
 			drawCROldTongpiaoVia(d, 167, lineHeights[0] - lineHeight / 2);
 			// 旧通票 中转车种
 			drawCROldTongpiaoTransfer(d, 730, lineHeights[0] - lineHeight / 2);
 
 			lineOffsetPx = lineHeight / 3;
-			if(drawParameters.tongpiaoStyle === TongPiaoStyle.Old) {
-				drawCROldTongpiaoTransferStation(d, 0, lineHeights[2] );
-			}
+			drawCROldTongpiaoTransferStation(d, 0, lineHeights[2]);
 		}
 
 		// 日期时间

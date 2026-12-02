@@ -5,13 +5,7 @@ import './index.css';
 import TicketEditorTemplate from '../../TicketEditorCompo/TicketEditorTemplate';
 import { decodeTicket } from '@/utils/utils';
 import TitleContainer from '../../InfrastructureCompo/TitleContainer';
-import {
-	CRPresetStations,
-	CRWideTicketDrawParametersInitialValues,
-	MAG_TICKET_CANVAS_SIZE,
-	PAPER_TICKET_CANVAS_SIZE,
-	PAPER_TICKET_SIZE,
-} from './value';
+import { CRPresetStations, CRWideTicketDrawParametersInitialValues, MAG_TICKET_CANVAS_SIZE, PAPER_TICKET_CANVAS_SIZE, PAPER_TICKET_SIZE } from './value';
 import { CRTicketBackGround, CRWideTicketDrawParameters, CRWideTicketVersion } from './type';
 import { drawCRWideTicket } from './draw';
 export { HuawenXinwei, SongTi, SongTiEn, HeiTi, TicketNoFont, TrainCodeFont } from './draw';
@@ -153,7 +147,7 @@ export default function CRWideTicket() {
 		// 	qrCodeText: getTicketURL(0, 4, drawParameters),
 		// }));
 		drawTicket();
-	}, [drawTicket,drawParameters.version, size, canvasSize, drawParameters, isFontLoading]);
+	}, [drawTicket, drawParameters.version, size, canvasSize, drawParameters, isFontLoading]);
 
 	// 下のリスト更新（列表导入期间跳过，避免用 getInitialValues 覆盖待载入数据）
 	useEffect(() => {
@@ -218,175 +212,199 @@ export default function CRWideTicket() {
 					<TitleContainer title={t('editor.cr.jisuanjikepiao2010.version.title')} className="flex flex-wrap gap-2">
 						<CRWideTicketVersionSelector
 							value={drawParameters.version}
-							onChange={(value: CRWideTicketVersion) =>
+							onChange={(value: CRWideTicketVersion, defaultBg: CRTicketBackGround) =>
 								setDrawParameters((prev) => ({
 									...prev,
 									version: value,
+									background: defaultBg,
 								}))
 							}
 						/>
 					</TitleContainer>
-					{
-						(() => {switch(drawParameters.version) {
+					{(() => {
+						switch (drawParameters.version) {
 							case CRWideTicketVersion.Default:
-								return <DefaultEditor
-									drawParameters={drawParameters}
-									setDrawParameters={setDrawParameters}
-									offsetContent={offsetContent}
-									setOffsetContent={setOffsetContent}
-									TMIS={TMIS}
-									setTMIS={setTMIS}
-									machineNo={machineNo}
-									setMachineNo={setMachineNo}
-									purchaseDate={purchaseDate}
-									setPurchaseDate={setPurchaseDate}
-								/>
+								return (
+									<DefaultEditor
+										drawParameters={drawParameters}
+										setDrawParameters={setDrawParameters}
+										offsetContent={offsetContent}
+										setOffsetContent={setOffsetContent}
+										TMIS={TMIS}
+										setTMIS={setTMIS}
+										machineNo={machineNo}
+										setMachineNo={setMachineNo}
+										purchaseDate={purchaseDate}
+										setPurchaseDate={setPurchaseDate}
+									/>
+								);
 							case CRWideTicketVersion.V1996:
-								return <Ver1996Editor
-									drawParameters={drawParameters}
-									setDrawParameters={setDrawParameters}
-									offsetContent={offsetContent}
-									setOffsetContent={setOffsetContent}
-									TMIS={TMIS}
-									setTMIS={setTMIS}
-									machineNo={machineNo}
-									setMachineNo={setMachineNo}
-									purchaseDate={purchaseDate}
-									setPurchaseDate={setPurchaseDate}
-								/>
+								return (
+									<Ver1996Editor
+										drawParameters={drawParameters}
+										setDrawParameters={setDrawParameters}
+										offsetContent={offsetContent}
+										setOffsetContent={setOffsetContent}
+										TMIS={TMIS}
+										setTMIS={setTMIS}
+										machineNo={machineNo}
+										setMachineNo={setMachineNo}
+										purchaseDate={purchaseDate}
+										setPurchaseDate={setPurchaseDate}
+									/>
+								);
 							case CRWideTicketVersion.V1997:
-								return <Ver1997Editor
-									drawParameters={drawParameters}
-									setDrawParameters={setDrawParameters}
-									offsetContent={offsetContent}
-									setOffsetContent={setOffsetContent}
-									TMIS={TMIS}
-									setTMIS={setTMIS}
-									machineNo={machineNo}
-									setMachineNo={setMachineNo}
-									purchaseDate={purchaseDate}
-									setPurchaseDate={setPurchaseDate}
-								/>
+								return (
+									<Ver1997Editor
+										drawParameters={drawParameters}
+										setDrawParameters={setDrawParameters}
+										offsetContent={offsetContent}
+										setOffsetContent={setOffsetContent}
+										TMIS={TMIS}
+										setTMIS={setTMIS}
+										machineNo={machineNo}
+										setMachineNo={setMachineNo}
+										purchaseDate={purchaseDate}
+										setPurchaseDate={setPurchaseDate}
+									/>
+								);
 							case CRWideTicketVersion.V2000:
-								return <Ver2000Editor
-									drawParameters={drawParameters}
-									setDrawParameters={setDrawParameters}
-									offsetContent={offsetContent}
-									setOffsetContent={setOffsetContent}
-									TMIS={TMIS}
-									setTMIS={setTMIS}
-									machineNo={machineNo}
-									setMachineNo={setMachineNo}
-									purchaseDate={purchaseDate}
-									setPurchaseDate={setPurchaseDate}
-								/>
+								return (
+									<Ver2000Editor
+										drawParameters={drawParameters}
+										setDrawParameters={setDrawParameters}
+										offsetContent={offsetContent}
+										setOffsetContent={setOffsetContent}
+										TMIS={TMIS}
+										setTMIS={setTMIS}
+										machineNo={machineNo}
+										setMachineNo={setMachineNo}
+										purchaseDate={purchaseDate}
+										setPurchaseDate={setPurchaseDate}
+									/>
+								);
 							case CRWideTicketVersion.V2006:
-								return <Ver2006Editor
-									drawParameters={drawParameters}
-									setDrawParameters={setDrawParameters}
-									offsetContent={offsetContent}
-									setOffsetContent={setOffsetContent}
-									TMIS={TMIS}
-									setTMIS={setTMIS}
-									machineNo={machineNo}
-									setMachineNo={setMachineNo}
-									purchaseDate={purchaseDate}
-									setPurchaseDate={setPurchaseDate}
-								/>
+								return (
+									<Ver2006Editor
+										drawParameters={drawParameters}
+										setDrawParameters={setDrawParameters}
+										offsetContent={offsetContent}
+										setOffsetContent={setOffsetContent}
+										TMIS={TMIS}
+										setTMIS={setTMIS}
+										machineNo={machineNo}
+										setMachineNo={setMachineNo}
+										purchaseDate={purchaseDate}
+										setPurchaseDate={setPurchaseDate}
+									/>
+								);
 							case CRWideTicketVersion.V2007:
-								return <Ver2007Editor
-									drawParameters={drawParameters}
-									setDrawParameters={setDrawParameters}
-									offsetContent={offsetContent}
-									setOffsetContent={setOffsetContent}
-									TMIS={TMIS}
-									setTMIS={setTMIS}
-									machineNo={machineNo}
-									setMachineNo={setMachineNo}
-									purchaseDate={purchaseDate}
-									setPurchaseDate={setPurchaseDate}
-								/>
+								return (
+									<Ver2007Editor
+										drawParameters={drawParameters}
+										setDrawParameters={setDrawParameters}
+										offsetContent={offsetContent}
+										setOffsetContent={setOffsetContent}
+										TMIS={TMIS}
+										setTMIS={setTMIS}
+										machineNo={machineNo}
+										setMachineNo={setMachineNo}
+										purchaseDate={purchaseDate}
+										setPurchaseDate={setPurchaseDate}
+									/>
+								);
 							case CRWideTicketVersion.V2007HX:
-								return <Ver2007HXEditor
-									drawParameters={drawParameters}
-									setDrawParameters={setDrawParameters}
-									offsetContent={offsetContent}
-									setOffsetContent={setOffsetContent}
-									TMIS={TMIS}
-									setTMIS={setTMIS}
-									machineNo={machineNo}
-									setMachineNo={setMachineNo}
-									purchaseDate={purchaseDate}
-									setPurchaseDate={setPurchaseDate}
-								/>
+								return (
+									<Ver2007HXEditor
+										drawParameters={drawParameters}
+										setDrawParameters={setDrawParameters}
+										offsetContent={offsetContent}
+										setOffsetContent={setOffsetContent}
+										TMIS={TMIS}
+										setTMIS={setTMIS}
+										machineNo={machineNo}
+										setMachineNo={setMachineNo}
+										purchaseDate={purchaseDate}
+										setPurchaseDate={setPurchaseDate}
+									/>
+								);
 							case CRWideTicketVersion.V2009:
-								return <Ver2009Editor
-									drawParameters={drawParameters}
-									setDrawParameters={setDrawParameters}
-									offsetContent={offsetContent}
-									setOffsetContent={setOffsetContent}
-									TMIS={TMIS}
-									setTMIS={setTMIS}
-									machineNo={machineNo}
-									setMachineNo={setMachineNo}
-									purchaseDate={purchaseDate}
-									setPurchaseDate={setPurchaseDate}
-								/>
+								return (
+									<Ver2009Editor
+										drawParameters={drawParameters}
+										setDrawParameters={setDrawParameters}
+										offsetContent={offsetContent}
+										setOffsetContent={setOffsetContent}
+										TMIS={TMIS}
+										setTMIS={setTMIS}
+										machineNo={machineNo}
+										setMachineNo={setMachineNo}
+										purchaseDate={purchaseDate}
+										setPurchaseDate={setPurchaseDate}
+									/>
+								);
 							case CRWideTicketVersion.V2011:
-								return <Ver2011Editor
-									drawParameters={drawParameters}
-									setDrawParameters={setDrawParameters}
-									offsetContent={offsetContent}
-									setOffsetContent={setOffsetContent}
-									TMIS={TMIS}
-									setTMIS={setTMIS}
-									machineNo={machineNo}
-									setMachineNo={setMachineNo}
-									purchaseDate={purchaseDate}
-									setPurchaseDate={setPurchaseDate}
-								/>
+								return (
+									<Ver2011Editor
+										drawParameters={drawParameters}
+										setDrawParameters={setDrawParameters}
+										offsetContent={offsetContent}
+										setOffsetContent={setOffsetContent}
+										TMIS={TMIS}
+										setTMIS={setTMIS}
+										machineNo={machineNo}
+										setMachineNo={setMachineNo}
+										purchaseDate={purchaseDate}
+										setPurchaseDate={setPurchaseDate}
+									/>
+								);
 							case CRWideTicketVersion.V2015:
-								return <Ver2015Editor
-									drawParameters={drawParameters}
-									setDrawParameters={setDrawParameters}
-									offsetContent={offsetContent}
-									setOffsetContent={setOffsetContent}
-									TMIS={TMIS}
-									setTMIS={setTMIS}
-									machineNo={machineNo}
-									setMachineNo={setMachineNo}
-									purchaseDate={purchaseDate}
-									setPurchaseDate={setPurchaseDate}
-								/>
+								return (
+									<Ver2015Editor
+										drawParameters={drawParameters}
+										setDrawParameters={setDrawParameters}
+										offsetContent={offsetContent}
+										setOffsetContent={setOffsetContent}
+										TMIS={TMIS}
+										setTMIS={setTMIS}
+										machineNo={machineNo}
+										setMachineNo={setMachineNo}
+										purchaseDate={purchaseDate}
+										setPurchaseDate={setPurchaseDate}
+									/>
+								);
 							case CRWideTicketVersion.V2022:
-								return <Ver2022Editor
-									drawParameters={drawParameters}
-									setDrawParameters={setDrawParameters}
-									offsetContent={offsetContent}
-									setOffsetContent={setOffsetContent}
-									TMIS={TMIS}
-									setTMIS={setTMIS}
-									machineNo={machineNo}
-									setMachineNo={setMachineNo}
-									purchaseDate={purchaseDate}
-									setPurchaseDate={setPurchaseDate}
-								/>
+								return (
+									<Ver2022Editor
+										drawParameters={drawParameters}
+										setDrawParameters={setDrawParameters}
+										offsetContent={offsetContent}
+										setOffsetContent={setOffsetContent}
+										TMIS={TMIS}
+										setTMIS={setTMIS}
+										machineNo={machineNo}
+										setMachineNo={setMachineNo}
+										purchaseDate={purchaseDate}
+										setPurchaseDate={setPurchaseDate}
+									/>
+								);
 							default:
-								return <DefaultEditor
-								drawParameters={drawParameters}
-								setDrawParameters={setDrawParameters}
-								offsetContent={offsetContent}
-								setOffsetContent={setOffsetContent}
-								TMIS={TMIS}
-								setTMIS={setTMIS}
-								machineNo={machineNo}
-								setMachineNo={setMachineNo}
-								purchaseDate={purchaseDate}
-								setPurchaseDate={setPurchaseDate}
-							/>;
-						}})()
-
-					}
+								return (
+									<DefaultEditor
+										drawParameters={drawParameters}
+										setDrawParameters={setDrawParameters}
+										offsetContent={offsetContent}
+										setOffsetContent={setOffsetContent}
+										TMIS={TMIS}
+										setTMIS={setTMIS}
+										machineNo={machineNo}
+										setMachineNo={setMachineNo}
+										purchaseDate={purchaseDate}
+										setPurchaseDate={setPurchaseDate}
+									/>
+								);
+						}
+					})()}
 				</div>
 			}
 		/>
