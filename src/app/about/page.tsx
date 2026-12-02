@@ -48,7 +48,7 @@ export default function About() {
 							<li className="">・JNR ・・・</li>
 							<li className="">・TR直票 ・・・</li>
 							<li className="">・THSRきっぷ ・・・</li>
-							<li className="">・CR计算机客票旧バージョン ・・・</li>
+							<li className="text-green-700 dark:text-green-400">・CR计算机客票旧バージョン ・・・◎完成（2026-12-03）</li>
 							<li className="">・看板っこを描く ・・・（絶賛草稿中）</li>
 						</ul>
 						<br />
