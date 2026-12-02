@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './index.css';
 import TicketEditorTemplate from '../../TicketEditorCompo/TicketEditorTemplate';
 import { decodeTicket } from '@/utils/utils';
@@ -25,6 +25,20 @@ import { Ver2015Editor } from './editorForEachTicketVersion/Ver2015Editor';
 import { Ver2022Editor } from './editorForEachTicketVersion/Ver2022Editor';
 import { Ver2007HXEditor } from './editorForEachTicketVersion/Ver2007HXEditor';
 
+const getCanvasSizeForBackground = (background: CRTicketBackGround): [number, number] => {
+	switch (background) {
+		case CRTicketBackGround.MagRed:
+		case CRTicketBackGround.MagBlue:
+		case CRTicketBackGround.MagNoneBackground:
+			return MAG_TICKET_CANVAS_SIZE;
+		case CRTicketBackGround.SoftRed:
+		case CRTicketBackGround.SoftBlue:
+		case CRTicketBackGround.SoftNoneBackground:
+		default:
+			return PAPER_TICKET_CANVAS_SIZE;
+	}
+};
+
 export default function CRWideTicket() {
 	const { t } = useLocale();
 	const searchParams = useSearchParams();
@@ -34,9 +48,10 @@ export default function CRWideTicket() {
 	const scaleXRef = useRef<(x: number) => number>(null);
 	const scaleYRef = useRef<(y: number) => number>(null);
 	const fontRef = useRef<(size: number, fontName: string) => string>(null);
+	const drawGenerationRef = useRef(0);
 
 	const [size, setSize] = useState(PAPER_TICKET_SIZE);
-	const [canvasSize, setCanvasSize] = useState(PAPER_TICKET_CANVAS_SIZE);
+	const [canvasSize, setCanvasSize] = useState<[number, number]>(PAPER_TICKET_CANVAS_SIZE);
 
 	const [isBgImageLoading, setIsBgImageLoading] = useState(false);
 	const [isFontLoading, setIsFontLoading] = useState(false);
@@ -109,48 +124,49 @@ export default function CRWideTicket() {
 		}
 	}, [copyEditingTicketDataToDrawParameters, editingTicketData, setCopyEditingTicketDataToDrawParameters]);
 
-	const drawTicket = () => {
+	const drawTicket = useCallback(() => {
+		const expectedSize = getCanvasSizeForBackground(drawParameters.background);
+		// Soft/Mag 尺寸尚未对齐时不画，等 canvasSize 更新并由 Template 完成缓冲尺寸切换后再画
+		if (canvasSize[0] !== expectedSize[0] || canvasSize[1] !== expectedSize[1]) {
+			return;
+		}
+		const canvas = canvasRef.current;
+		if (!canvas || !ctxRef.current) return;
+
+		const drawId = ++drawGenerationRef.current;
+		const shouldCommit = () => drawId === drawGenerationRef.current;
+
 		drawCRWideTicket(
-			canvasRef.current,
-			canvasRef.current?.width || canvasSize[0],
-			canvasRef.current?.height || canvasSize[1],
+			canvas,
+			canvas.width || canvasSize[0],
+			canvas.height || canvasSize[1],
 			ctxRef.current,
 			drawParameters,
 			undefined,
 			isFlipSide,
 			() => {},
 			() => {
-				setIsBgImageLoading(true);
+				if (shouldCommit()) setIsBgImageLoading(true);
 			},
 			() => {
-				setIsBgImageLoading(false);
+				if (shouldCommit()) setIsBgImageLoading(false);
 			},
+			undefined,
+			undefined,
+			shouldCommit,
 		);
-	};
+	}, [canvasSize, drawParameters, isFlipSide]);
 
-	useEffect(() => {
+	// 在绘制 effect 之前同步 Soft/Mag 画布逻辑尺寸，避免用旧尺寸画新背景
+	useLayoutEffect(() => {
+		const nextSize = getCanvasSizeForBackground(drawParameters.background);
 		setIsBgImageLoading(true);
-		switch (drawParameters.background) {
-			case CRTicketBackGround.MagRed:
-			case CRTicketBackGround.MagBlue:
-			case CRTicketBackGround.MagNoneBackground:
-				setCanvasSize(MAG_TICKET_CANVAS_SIZE);
-				break;
-			case CRTicketBackGround.SoftRed:
-			case CRTicketBackGround.SoftBlue:
-			case CRTicketBackGround.SoftNoneBackground:
-				setCanvasSize(PAPER_TICKET_CANVAS_SIZE);
-				break;
-		}
+		setCanvasSize((prev) => (prev[0] === nextSize[0] && prev[1] === nextSize[1] ? prev : nextSize));
 	}, [drawParameters.background]);
 
 	useEffect(() => {
-		// setDrawParameters((prev) => ({
-		// 	...prev,
-		// 	qrCodeText: getTicketURL(0, 4, drawParameters),
-		// }));
 		drawTicket();
-	}, [drawTicket, drawParameters.version, size, canvasSize, drawParameters, isFontLoading]);
+	}, [drawTicket, size, isFontLoading]);
 
 	// 下のリスト更新（列表导入期间跳过，避免用 getInitialValues 覆盖待载入数据）
 	useEffect(() => {

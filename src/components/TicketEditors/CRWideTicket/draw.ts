@@ -61,8 +61,12 @@ export const drawCRWideTicket = (
 	onBgImageLoaded?: () => void,
 	onFontLoadStart?: () => void,
 	onFontLoaded?: () => void,
+	/** 返回 false 时丢弃本次异步绘制（用于 Soft/Mag 尺寸切换时取消过期回调） */
+	shouldCommit?: () => boolean,
 ) => {
 	if (!ctx || !canvas) return;
+
+	const canCommit = () => shouldCommit?.() ?? true;
 
 	fontsLoader(
 		[
@@ -203,6 +207,7 @@ export const drawCRWideTicket = (
 
 	if (isFlip) {
 		onBgImageLoadStart?.();
+		if (!canCommit()) return;
 		drawFlipByVersion();
 		onBgImageLoaded?.();
 	} else {
@@ -212,8 +217,9 @@ export const drawCRWideTicket = (
 			case CRTicketBackGround.SoftBlue:
 			case CRTicketBackGround.MagRed:
 			case CRTicketBackGround.MagBlue: {
-				// 有背景的：等图片就绪后再绘制，绘制完成后再结束 loading（首次解码/绘制可能较慢）
+				// 有背景的：等图片就绪后再绘制；过期绘制直接丢弃，避免写到错误尺寸的 canvas 上
 				const finishWithBg = () => {
+					if (!canCommit()) return;
 					drawByVersion();
 					onBgImageLoaded?.();
 				};
@@ -222,6 +228,7 @@ export const drawCRWideTicket = (
 				} else {
 					bg.onload = finishWithBg;
 					bg.onerror = () => {
+						if (!canCommit()) return;
 						onBgImageLoaded?.();
 					};
 				}
@@ -229,6 +236,7 @@ export const drawCRWideTicket = (
 			}
 			case CRTicketBackGround.MagNoneBackground:
 			case CRTicketBackGround.SoftNoneBackground:
+				if (!canCommit()) return;
 				drawByVersion();
 				onBgImageLoaded?.();
 				break;
