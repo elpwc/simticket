@@ -134,16 +134,14 @@ export const draw2007HXCRWideTicketFace = (d: CRDrawerContext) => {
 		let lineOffsetPx = 0;
 		const offset2007HX_timedate = lineHeight * 1.4;
 
-		if (drawParameters.tongpiaoStyle !== TongPiaoStyle.None) {
+		if (drawParameters.tongpiaoStyle === TongPiaoStyle.Old) {
 			// 旧通票 经由
-			drawCROldTongpiaoVia(d, 167, lineHeights[0] - lineHeight / 5);
+			drawCROldTongpiaoVia(d, 167, 620);
 			// 旧通票 中转车种
-			drawCROldTongpiaoTransfer(d, 1074, lineHeights[0] - lineHeight / 5);
+			drawCROldTongpiaoTransfer(d, 1074, 620);
 
-			lineOffsetPx = lineHeight / 2;
-			if (drawParameters.tongpiaoStyle === TongPiaoStyle.Old) {
-				drawCROldTongpiaoTransferStation(d, 0, lineHeights[2] + lineOffsetPx);
-			}
+			//lineOffsetPx = lineHeight / 2;
+			drawCROldTongpiaoTransferStation(d, 0, lineHeights[2] + lineOffsetPx);
 		}
 
 		// 日期时间

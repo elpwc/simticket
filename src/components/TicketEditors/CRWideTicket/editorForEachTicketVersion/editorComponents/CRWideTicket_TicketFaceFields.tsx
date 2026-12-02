@@ -167,6 +167,9 @@ export const CRWideTicket_TicketFaceFields = ({ drawParameters, setDrawParameter
 							{ value: CRTicketType.Normal, title: '普通车票' },
 							{ value: CRTicketType.Tongpiao, title: '通票' },
 							{ value: CRTicketType.Transition, title: '中转签证' },
+							{ value: CRTicketType.Reimbursement, title: '报销凭证' },
+							{ value: CRTicketType.ReplacementTicket, title: '补票' },
+							{ value: CRTicketType.MemorialTicket, title: '纪念票' },
 						]}
 					/>
 				</TicketFormLabel>
