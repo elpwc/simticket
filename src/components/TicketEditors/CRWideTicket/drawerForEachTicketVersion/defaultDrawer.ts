@@ -197,7 +197,7 @@ export const drawDefaultCRWideTicketFace = (d: CRDrawerContext) => {
 
 		// 身份证+姓名
 		if (drawParameters.doShowPassenger) {
-			drawCRPassenger(d, 133, lineHeights[4 + lineOffset]);
+			drawCRPassenger(d, 133, lineHeights[3 + lineOffset]);
 		}
 
 		// 说明
